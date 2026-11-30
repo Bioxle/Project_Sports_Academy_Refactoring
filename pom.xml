@@ -79,7 +79,7 @@
                     <source>${maven.compiler.source}</source>
                     <target>${maven.compiler.target}</target>
                     <excludes>
-                        <exclude>**/unrefactored/**/*.java</exclude>
+                        <exclude>**/unrefactored/**</exclude>
                     </excludes>
                     <useModulePath>false</useModulePath>
                 </configuration>
