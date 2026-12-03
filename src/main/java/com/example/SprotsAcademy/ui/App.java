@@ -71,7 +71,7 @@ public class App extends Application {
 
         stage.setTitle("Sports Academy Management");
 
-        viewManager.navigateTo("foundation.fxml");
+        viewManager.navigateTo("main_menu.fxml");
     }
 
     public static void main(String[] args) {

@@ -1,0 +1,30 @@
+.welcome-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.athlete-button {
+    -fx-background-color: lightgreen;
+}
+
+.subscription-button {
+    -fx-background-color: gold;
+}
+
+.reservation-button {
+    -fx-background-color: lightblue;
+}
+
+.athlete-button,
+.subscription-button,
+.reservation-button {
+    -fx-padding: 15px;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+}
+
+.athlete-button:hover,
+.subscription-button:hover,
+.reservation-button:hover {
+    -fx-background-color: gray;
+}
