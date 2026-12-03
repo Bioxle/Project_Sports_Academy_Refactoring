@@ -25,9 +25,11 @@ public class ReservationExcelRepository implements ReservationRepository {
     private AthleteRepository athleteRepository;
     private TrainingProgramRepository trainingProgramRepository;
 
-    public ReservationExcelRepository(AthleteRepository athleteRepository,
-                                       TrainingProgramRepository trainingProgramRepository) {
-        this(Path.of("data", "subscriptions.xlsx"), athleteRepository, trainingProgramRepository);
+    public ReservationExcelRepository(
+            AthleteRepository athleteRepository,
+            TrainingProgramRepository trainingProgramRepository) {
+
+        this(Path.of("data", "reservations.xlsx"), athleteRepository, trainingProgramRepository);
     }
 
     public ReservationExcelRepository(Path filePath, AthleteRepository athleteRepository, TrainingProgramRepository trainingProgramRepository) {
