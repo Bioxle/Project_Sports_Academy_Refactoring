@@ -1,0 +1,40 @@
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+}
+
+.text-field {
+    -fx-pref-width: 250px;
+}
+
+.button {
+    -fx-background-color: silver;
+    -fx-padding: 10px 25px;
+    -fx-cursor: hand;
+}
+
+.enroll-button:hover {
+    -fx-background-color: limegreen;
+}
+
+.back-button:hover {
+    -fx-background-color: red;
+    -fx-text-fill: white;
+}
+
+.text-area {
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 13px;
+}
+
+.success-result {
+    -fx-text-fill: darkgreen;
+}
+
+.error-result {
+    -fx-text-fill: red;
+}
