@@ -9,10 +9,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Handles all business logic related to training-program reservations:
- * creation (with unique-code generation), cancellation, and lookups.
- */
 public class ReservationService {
 
     private final ReservationRepository reservationRepo;
@@ -21,14 +17,9 @@ public class ReservationService {
         this.reservationRepo = reservationRepo;
     }
 
-    // ── Queries ──────────────────────────────────────────────
-
     public List<TrainingProgramReservation> getAllReservations() {
         return reservationRepo.findAll();
     }
-
-    // ── Commands ─────────────────────────────────────────────
-
 
     public TrainingProgramReservation createReservation(Athlete athlete,
                                                        TrainingProgram program,
@@ -49,11 +40,6 @@ public class ReservationService {
         return reservation;
     }
 
-    /**
-     * Removes the given reservation from the repository.
-     *
-     * @throws IllegalArgumentException if the reservation is null.
-     */
     public void cancelReservation(TrainingProgramReservation reservation) {
         if (reservation == null) {
             throw new IllegalArgumentException("No reservation selected for cancellation.");
@@ -65,12 +51,6 @@ public class ReservationService {
         }
     }
 
-    // ── Helpers ──────────────────────────────────────────────
-
-    /**
-     * Builds a unique code from programId, athleteId, and the date
-     * in yyyyMMdd format (matches the original logic in AddReservation).
-     */
     private String generateUniqueCode(Athlete athlete,
                                       TrainingProgram program,
                                       LocalDate date) {
@@ -79,8 +59,6 @@ public class ReservationService {
                 + athlete.getSerialNumber() + "_"
                 + formattedDate;
     }
-
-    // ── Validation ───────────────────────────────────────────
 
     private void validateReservationFields(Athlete athlete,
                                            TrainingProgram program,

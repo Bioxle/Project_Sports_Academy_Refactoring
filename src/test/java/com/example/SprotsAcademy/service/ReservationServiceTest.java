@@ -35,13 +35,9 @@ class ReservationServiceTest {
     @BeforeEach
     void setUp() {
         service = new ReservationService(reservationRepo);
-        // Athlete with experience level 3
         athlete = new Athlete(10, "Alice", "Brown", "Female", DOB, "123", true, 3);
-        // Program with minimum experience level 2
         program = new TrainingProgram(5, "Soccer", 1, "Coach A", 2, false, "Mixed", 90, "Monday");
     }
-
-    // ── getAllReservations ────────────────────────────────────
 
     @Test
     void getAllReservations_returnsEmptyList() {
@@ -59,8 +55,6 @@ class ReservationServiceTest {
         assertEquals(1, service.getAllReservations().size());
     }
 
-    // ── createReservation – happy path ────────────────────────
-
     @Test
     void createReservation_createsWithCorrectUniqueCodeAndSaves() {
         when(reservationRepo.save(any(TrainingProgramReservation.class))).thenReturn(true);
@@ -77,7 +71,6 @@ class ReservationServiceTest {
 
     @Test
     void createReservation_allowsWhenAthleteExpEqualsProgramMinimum() {
-        // Athlete exp = 2, Program minExp = 2 -> should pass
         Athlete exactMatch = new Athlete(20, "Bob", "Smith", "Male", DOB, "555", false, 2);
         when(reservationRepo.save(any(TrainingProgramReservation.class))).thenReturn(true);
 
@@ -91,11 +84,8 @@ class ReservationServiceTest {
         LocalDate date = LocalDate.of(2026, 12, 5);
         TrainingProgramReservation result = service.createReservation(athlete, program, date);
 
-        // programId_athleteId_yyyyMMdd -> 5_10_20261205
         assertEquals("5_10_20261205", result.getUniqueCode());
     }
-
-    // ── createReservation – validation ────────────────────────
 
     @Test
     void createReservation_throwsWhenAthleteIsNull() {
@@ -117,7 +107,6 @@ class ReservationServiceTest {
 
     @Test
     void createReservation_throwsWhenAthleteExpIsBelowMinimum() {
-        // Athlete exp = 1, Program minExp = 2 -> should fail
         Athlete lowExp = new Athlete(30, "Charlie", "Z", "Male", DOB, "777", false, 1);
 
         assertThrows(IllegalArgumentException.class,
@@ -132,8 +121,6 @@ class ReservationServiceTest {
         verify(reservationRepo, never()).save(any());
     }
 
-    // ── createReservation – save failure ──────────────────────
-
     @Test
     void createReservation_throwsRuntimeExceptionWhenSaveFails() {
         when(reservationRepo.save(any(TrainingProgramReservation.class))).thenReturn(false);
@@ -141,8 +128,6 @@ class ReservationServiceTest {
         assertThrows(RuntimeException.class,
                 () -> service.createReservation(athlete, program, RESERVATION_DATE));
     }
-
-    // ── cancelReservation ─────────────────────────────────────
 
     @Test
     void cancelReservation_deletesSuccessfully() {

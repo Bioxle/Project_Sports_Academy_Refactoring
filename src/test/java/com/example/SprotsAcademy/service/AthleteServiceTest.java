@@ -31,8 +31,6 @@ class AthleteServiceTest {
         service = new AthleteService(athleteRepo);
     }
 
-    // ── getAllAthletes ────────────────────────────────────────
-
     @Test
     void getAllAthletes_returnsEmptyListWhenNoAthletes() {
         when(athleteRepo.findAll()).thenReturn(new ArrayList<>());
@@ -53,8 +51,6 @@ class AthleteServiceTest {
         assertEquals(2, result.size());
     }
 
-    // ── findBySerialNumber ───────────────────────────────────
-
     @Test
     void findBySerialNumber_returnsAthleteWhenFound() {
         Athlete expected = new Athlete(5, "Alice", "Brown", "F", DOB, "123", true, 3);
@@ -71,8 +67,6 @@ class AthleteServiceTest {
 
         assertNull(service.findBySerialNumber(99));
     }
-
-    // ── registerAthlete – happy path ─────────────────────────
 
     @Test
     void registerAthlete_createsAthleteWithSerialNumber1WhenEmpty() {
@@ -108,8 +102,6 @@ class AthleteServiceTest {
 
         verify(athleteRepo).save(any(Athlete.class));
     }
-
-    // ── registerAthlete – validation ─────────────────────────
 
     @Test
     void registerAthlete_throwsWhenNameIsNull() {
@@ -161,8 +153,6 @@ class AthleteServiceTest {
         verify(athleteRepo, never()).save(any());
     }
 
-    // ── registerAthlete – save failure ───────────────────────
-
     @Test
     void registerAthlete_throwsRuntimeExceptionWhenSaveFails() {
         when(athleteRepo.findAll()).thenReturn(new ArrayList<>());
@@ -171,8 +161,6 @@ class AthleteServiceTest {
         assertThrows(RuntimeException.class,
                 () -> service.registerAthlete("Alice", "Brown", "F", DOB, "123", true, 3));
     }
-
-    // ── updateAthlete ────────────────────────────────────────
 
     @Test
     void updateAthlete_updatesFieldsAndSaves() {
@@ -203,8 +191,6 @@ class AthleteServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> service.updateAthlete(existing, "", "B", "F", DOB, "123", true, 3));
     }
-
-    // ── deleteAthlete ────────────────────────────────────────
 
     @Test
     void deleteAthlete_returnsTrueOnSuccess() {
