@@ -3,6 +3,9 @@ package com.example.SprotsAcademy.ui;
 import com.example.SprotsAcademy.repositories.*;
 import com.example.SprotsAcademy.repositories.excel.*;
 import com.example.SprotsAcademy.service.*;
+import com.example.SprotsAcademy.repositories.PaymentRepository;
+import com.example.SprotsAcademy.repositories.excel.PaymentExcelRepository;
+import com.example.SprotsAcademy.service.PaymentService;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -28,7 +31,11 @@ public class App extends Application {
                         trainingProgramRepository
                 );
 
+        PaymentRepository paymentRepository = new PaymentExcelRepository();
+
         // 2. Initialize services
+
+        PaymentService paymentService = new PaymentService(paymentRepository);
 
         AthleteService athleteService = new AthleteService(athleteRepository);
 
@@ -61,6 +68,11 @@ public class App extends Application {
         factory.register(
                 ReservationService.class,
                 reservationService
+        );
+
+        factory.register(
+                PaymentService.class,
+                paymentService
         );
 
         factory.register(ViewManager.class, viewManager);
