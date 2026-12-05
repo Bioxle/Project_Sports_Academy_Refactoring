@@ -1,0 +1,87 @@
+name: Sports Academy CI/CD
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+
+  pull_request:
+    branches: [master]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build and run tests
+        run: mvn -B clean verify
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/
+
+      - name: Create application runtime
+        run: >
+          mvn -B javafx:jlink
+          -Djavafx.launcher=sports-academy
+          -Djavafx.jlinkImageName=sports-academy
+
+      - name: Package application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist
+
+          Copy-Item target/sports-academy dist/ -Recurse
+
+          New-Item -ItemType Directory -Force dist/sports-academy/data
+
+          Compress-Archive `
+            -Path dist/sports-academy `
+            -DestinationPath sports-academy-windows.zip
+
+      - name: Upload application
+        uses: actions/upload-artifact@v4
+        with:
+          name: sports-academy-windows
+          path: sports-academy-windows.zip
+
+  release:
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download application
+        uses: actions/download-artifact@v4
+        with:
+          name: sports-academy-windows
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            sports-academy-windows.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --generate-notes
