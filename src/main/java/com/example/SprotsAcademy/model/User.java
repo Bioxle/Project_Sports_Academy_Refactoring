@@ -11,7 +11,6 @@ public abstract class User {
     private String contact;
     private LocalDate dateOfRegistration;
 
-    // Default constructor
     protected User() {
     }
 
@@ -26,7 +25,6 @@ public abstract class User {
         this.dateOfRegistration = LocalDate.now();
     }
 
-    // Constructor without serial number (ID assigned later by the service layer)
     protected User(String name, String surname, String sheet,
                    LocalDate dateOfBirth, String contact) {
         this.name = name;
@@ -37,7 +35,6 @@ public abstract class User {
         this.dateOfRegistration = LocalDate.now();
     }
 
-    // Getter and Setter for serialNumber
     public int getSerialNumber() {
         return serialNumber;
     }
@@ -54,7 +51,6 @@ public abstract class User {
         this.dateOfRegistration = dateOfRegistration;
     }
 
-    // Getter and Setter for name
     public String getName() {
         return name;
     }
@@ -63,7 +59,6 @@ public abstract class User {
         this.name = name;
     }
 
-    // Getter and Setter for surname
     public String getSurname() {
         return surname;
     }
@@ -72,7 +67,6 @@ public abstract class User {
         this.surname = surname;
     }
 
-    // Getter and Setter for sheet
     public String getSheet() {
         return sheet;
     }
@@ -81,7 +75,6 @@ public abstract class User {
         this.sheet = sheet;
     }
 
-    // Getter and Setter for dateOfBirth
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
@@ -90,7 +83,6 @@ public abstract class User {
         this.dateOfBirth = dateOfBirth;
     }
 
-    // Getter and Setter for contact
     public String getContact() {
         return contact;
     }

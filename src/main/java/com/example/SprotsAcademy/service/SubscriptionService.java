@@ -8,10 +8,6 @@ import com.example.SprotsAcademy.repositories.SubscriptionRepository;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Handles all business logic related to subscriptions:
- * creation, cancellation, serial-number generation, and lookups.
- */
 public class SubscriptionService {
 
     private final SubscriptionRepository subscriptionRepo;
@@ -20,14 +16,9 @@ public class SubscriptionService {
         this.subscriptionRepo = subscriptionRepo;
     }
 
-    // ── Queries ──────────────────────────────────────────────
-
     public List<Subscription> getAllSubscriptions() {
         return subscriptionRepo.findAll();
     }
-
-    // ── Commands ─────────────────────────────────────────────
-
 
     public Subscription createSubscription(Athlete athlete,
                                            TrainingProgram program,
@@ -53,11 +44,6 @@ public class SubscriptionService {
         return subscription;
     }
 
-    /**
-     * Removes the given subscription from the repository.
-     *
-     * @throws IllegalArgumentException if the subscription is null.
-     */
     public void cancelSubscription(Subscription subscription) {
         if (subscription == null) {
             throw new IllegalArgumentException("No subscription selected for cancellation.");
@@ -69,12 +55,6 @@ public class SubscriptionService {
         }
     }
 
-    // ── Helpers ──────────────────────────────────────────────
-
-    /**
-     * Scans existing subscriptions and returns max(serialNumber) + 1.
-     * Returns 1 when there are no subscriptions yet.
-     */
     private int generateNextSerialNumber() {
         int maxSerial = 0;
         for (Subscription s : subscriptionRepo.findAll()) {
@@ -84,8 +64,6 @@ public class SubscriptionService {
         }
         return maxSerial + 1;
     }
-
-    // ── Validation ───────────────────────────────────────────
 
     private void validateSubscriptionFields(Athlete athlete,
                                             TrainingProgram program,

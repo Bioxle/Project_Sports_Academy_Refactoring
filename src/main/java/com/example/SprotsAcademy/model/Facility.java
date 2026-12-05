@@ -27,6 +27,6 @@ public class Facility {
 
     @Override
     public String toString() {
-        return nameInstallation; // Return the facility name for ComboBox display
+        return nameInstallation;
     }
 }

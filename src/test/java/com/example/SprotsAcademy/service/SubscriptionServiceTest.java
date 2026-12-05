@@ -40,8 +40,6 @@ class SubscriptionServiceTest {
         program = new TrainingProgram(1, "Soccer", 1, "Coach A", 2, false, "Mixed", 90, "Monday");
     }
 
-    // ── getAllSubscriptions ───────────────────────────────────
-
     @Test
     void getAllSubscriptions_returnsEmptyList() {
         when(subscriptionRepo.findAll()).thenReturn(new ArrayList<>());
@@ -56,8 +54,6 @@ class SubscriptionServiceTest {
 
         assertEquals(1, service.getAllSubscriptions().size());
     }
-
-    // ── createSubscription – happy path ──────────────────────
 
     @Test
     void createSubscription_createsWithSerialNumber1WhenEmpty() {
@@ -91,8 +87,6 @@ class SubscriptionServiceTest {
 
         verify(subscriptionRepo).save(any(Subscription.class));
     }
-
-    // ── createSubscription – validation ──────────────────────
 
     @Test
     void createSubscription_throwsWhenAthleteIsNull() {
@@ -158,8 +152,6 @@ class SubscriptionServiceTest {
         verify(subscriptionRepo, never()).save(any());
     }
 
-    // ── createSubscription – save failure ────────────────────
-
     @Test
     void createSubscription_throwsRuntimeExceptionWhenSaveFails() {
         when(subscriptionRepo.findAll()).thenReturn(new ArrayList<>());
@@ -168,8 +160,6 @@ class SubscriptionServiceTest {
         assertThrows(RuntimeException.class,
                 () -> service.createSubscription(athlete, program, START, END, 50, 10));
     }
-
-    // ── cancelSubscription ───────────────────────────────────
 
     @Test
     void cancelSubscription_deletesSuccessfully() {

@@ -1,0 +1,47 @@
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+}
+
+.create-button {
+    -fx-background-color: lightgreen;
+}
+
+.cancel-button {
+    -fx-background-color: gold;
+}
+
+.back-button {
+    -fx-background-color: lightgray;
+}
+
+.button {
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: gray;
+}
+
+.back-button:hover {
+    -fx-background-color: red;
+    -fx-text-fill: white;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-font-weight: bold;
+}
+
+.error-message {
+    -fx-text-fill: red;
+    -fx-font-weight: bold;
+}

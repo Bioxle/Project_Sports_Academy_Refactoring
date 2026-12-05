@@ -6,10 +6,6 @@ import com.example.SprotsAcademy.repositories.AthleteRepository;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Handles all business logic related to athletes:
- * registration, lookup, and profile updates.
- */
 public class AthleteService {
 
     private final AthleteRepository athleteRepo;
@@ -17,8 +13,6 @@ public class AthleteService {
     public AthleteService(AthleteRepository athleteRepo) {
         this.athleteRepo = athleteRepo;
     }
-
-    // ── Queries ──────────────────────────────────────────────
 
     public List<Athlete> getAllAthletes() {
         return athleteRepo.findAll();
@@ -28,16 +22,6 @@ public class AthleteService {
         return athleteRepo.findAthleteBySerialNumber(serialNumber);
     }
 
-    // ── Commands ─────────────────────────────────────────────
-
-
-    /**
-     * Validates the input, generates the next serial number,
-     * builds an {@link Athlete}, and persists it.
-     *
-     * @throws IllegalArgumentException if any required field is blank/null
-     *                                  or experience level is out of range.
-     */
     public Athlete registerAthlete(String name, String surname, String sheet,
                                    LocalDate dateOfBirth, String contact,
                                    boolean professional, int experienceLevel) {
@@ -56,7 +40,6 @@ public class AthleteService {
 
         return athlete;
     }
-
 
     public Athlete updateAthlete(Athlete athlete, String name, String surname,
                                  String sheet, LocalDate dateOfBirth,
@@ -85,11 +68,6 @@ public class AthleteService {
         return athlete;
     }
 
-    /**
-     * Removes an athlete from the repository.
-     *
-     * @return true if the athlete was deleted, false otherwise.
-     */
     public boolean deleteAthlete(Athlete athlete) {
         if (athlete == null) {
             throw new IllegalArgumentException("Athlete cannot be null.");
@@ -97,12 +75,6 @@ public class AthleteService {
         return athleteRepo.delete(athlete);
     }
 
-    // ── Helpers ──────────────────────────────────────────────
-
-    /**
-     * Scans existing athletes and returns max(serialNumber) + 1.
-     * Returns 1 when there are no athletes yet.
-     */
     private int generateNextSerialNumber() {
         int maxSerial = 0;
         for (Athlete a : athleteRepo.findAll()) {
@@ -112,8 +84,6 @@ public class AthleteService {
         }
         return maxSerial + 1;
     }
-
-    // ── Validation ───────────────────────────────────────────
 
     private void validateAthleteFields(String name, String surname, String sheet,
                                        LocalDate dateOfBirth, String contact,
