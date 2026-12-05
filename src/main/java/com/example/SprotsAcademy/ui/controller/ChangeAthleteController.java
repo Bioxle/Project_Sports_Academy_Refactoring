@@ -4,6 +4,8 @@ import com.example.SprotsAcademy.model.Athlete;
 import com.example.SprotsAcademy.service.AthleteService;
 import com.example.SprotsAcademy.ui.ViewManager;
 
+import com.example.SprotsAcademy.ui.util.AthleteTableConfigurer;
+import com.example.SprotsAcademy.ui.util.FormFeedback;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -68,29 +70,14 @@ public class ChangeAthleteController {
 
     private void setupTable() {
 
-        nameColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getName()));
-
-        surnameColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getSurname()));
-
-        dobColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getDateOfBirth()));
-
-        contactColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getContact()));
-
-        professionalColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getProfessional()));
-
-        experienceColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getExperienceLevel()));
+        AthleteTableConfigurer.configure(
+                nameColumn,
+                surnameColumn,
+                dobColumn,
+                contactColumn,
+                professionalColumn,
+                experienceColumn
+        );
     }
 
     private void refreshTable() {
@@ -217,16 +204,7 @@ public class ChangeAthleteController {
     }
 
     private void showMessage(String message, boolean success) {
-
-        messageLabel.setText(message);
-
-        messageLabel.getStyleClass().removeAll(
-                "success-message", "error-message"
-        );
-
-        messageLabel.getStyleClass().add(
-                success ? "success-message" : "error-message"
-        );
+        FormFeedback.show(messageLabel, message, success);
     }
 
     @FXML

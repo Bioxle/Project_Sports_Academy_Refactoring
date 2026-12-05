@@ -6,6 +6,7 @@ import com.example.SprotsAcademy.service.AthleteService;
 import com.example.SprotsAcademy.service.PaymentService;
 import com.example.SprotsAcademy.ui.ViewManager;
 
+import com.example.SprotsAcademy.ui.util.AthleteTableConfigurer;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -50,29 +51,14 @@ public class PaymentController {
 
     private void setupTable() {
 
-        nameColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getName()));
-
-        surnameColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getSurname()));
-
-        dobColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getDateOfBirth()));
-
-        contactColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getContact()));
-
-        professionalColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getProfessional()));
-
-        experienceColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
-                        data.getValue().getExperienceLevel()));
+        AthleteTableConfigurer.configure(
+                nameColumn,
+                surnameColumn,
+                dobColumn,
+                contactColumn,
+                professionalColumn,
+                experienceColumn
+        );
     }
 
     private void refreshTable() {
