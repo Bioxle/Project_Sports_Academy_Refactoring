@@ -1,0 +1,37 @@
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.register-button {
+    -fx-background-color: lightgreen;
+}
+
+.update-button {
+    -fx-background-color: lightblue;
+}
+
+.payment-button {
+    -fx-background-color: gold;
+}
+
+.back-button {
+    -fx-background-color: lightgray;
+}
+
+.button {
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: gray;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-font-weight: bold;
+}

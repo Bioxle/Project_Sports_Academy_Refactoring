@@ -21,7 +21,7 @@ public class TrainingProgramExcelRepository implements TrainingProgramRepository
 
 
     public TrainingProgramExcelRepository() {
-        Path filePath = Paths.get("data", "trainingProgram.xlsx");
+        this(Path.of("data", "trainingProgram.xlsx"));
     }
 
     public TrainingProgramExcelRepository(Path filePath) {
