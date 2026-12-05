@@ -78,9 +78,6 @@
                 <configuration>
                     <source>${maven.compiler.source}</source>
                     <target>${maven.compiler.target}</target>
-                    <excludes>
-                        <exclude>**/unrefactored/**</exclude>
-                    </excludes>
                     <useModulePath>false</useModulePath>
                 </configuration>
             </plugin>
