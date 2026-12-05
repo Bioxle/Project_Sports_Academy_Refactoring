@@ -3,6 +3,9 @@ package com.example.SprotsAcademy.ui;
 import com.example.SprotsAcademy.repositories.*;
 import com.example.SprotsAcademy.repositories.excel.*;
 import com.example.SprotsAcademy.service.*;
+import com.example.SprotsAcademy.repositories.PaymentRepository;
+import com.example.SprotsAcademy.repositories.excel.PaymentExcelRepository;
+import com.example.SprotsAcademy.service.PaymentService;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -28,7 +31,11 @@ public class App extends Application {
                         trainingProgramRepository
                 );
 
+        PaymentRepository paymentRepository = new PaymentExcelRepository();
+
         // 2. Initialize services
+
+        PaymentService paymentService = new PaymentService(paymentRepository);
 
         AthleteService athleteService = new AthleteService(athleteRepository);
 
@@ -63,6 +70,11 @@ public class App extends Application {
                 reservationService
         );
 
+        factory.register(
+                PaymentService.class,
+                paymentService
+        );
+
         factory.register(ViewManager.class, viewManager);
 
         // 5. Configure navigation
@@ -71,7 +83,7 @@ public class App extends Application {
 
         stage.setTitle("Sports Academy Management");
 
-        viewManager.navigateTo("foundation.fxml");
+        viewManager.navigateTo("main_menu.fxml");
     }
 
     public static void main(String[] args) {

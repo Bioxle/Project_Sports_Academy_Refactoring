@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.SprotsAcademy.ui.controller.ChangeAthleteController"
+      stylesheets="@change_athlete.css"
+      alignment="CENTER"
+      spacing="15"
+      prefWidth="1000"
+      prefHeight="800">
+
+    <fx:define>
+        <ToggleGroup fx:id="professionalGroup"/>
+    </fx:define>
+
+    <padding>
+        <Insets top="20" bottom="20"
+                left="20" right="20"/>
+    </padding>
+
+    <Label text="Change Athlete Information"
+           styleClass="page-title"/>
+
+    <Label text="Select an Athlete"
+           styleClass="section-title"/>
+
+    <TableView fx:id="athleteTable"
+               prefHeight="250"
+               maxWidth="900">
+
+        <columns>
+
+            <TableColumn fx:id="nameColumn"
+                         text="Name"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="surnameColumn"
+                         text="Surname"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="dobColumn"
+                         text="Date of Birth"
+                         prefWidth="130"/>
+
+            <TableColumn fx:id="contactColumn"
+                         text="Contact"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="professionalColumn"
+                         text="Professional"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="experienceColumn"
+                         text="Experience Level"
+                         prefWidth="150"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="No athletes found"/>
+        </placeholder>
+
+    </TableView>
+
+    <GridPane alignment="CENTER"
+              hgap="20"
+              vgap="12">
+
+        <Label text="Name:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="0"/>
+
+        <TextField fx:id="nameInput"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Surname:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+
+        <TextField fx:id="surnameInput"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+
+        <Label text="Contact Info:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="2"/>
+
+        <TextField fx:id="contactInput"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="2"/>
+
+        <Label text="Date of Birth:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="3"/>
+
+        <DatePicker fx:id="dobInput"
+                    maxWidth="Infinity"
+                    GridPane.columnIndex="1"
+                    GridPane.rowIndex="3"/>
+
+        <Label text="Sheet:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="4"/>
+
+        <TextField fx:id="sheetInput"
+                   promptText="Male/Female/Mixed"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="4"/>
+
+        <Label text="Professional:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="5"/>
+
+        <HBox spacing="15"
+              GridPane.columnIndex="1"
+              GridPane.rowIndex="5">
+
+            <RadioButton fx:id="yes"
+                         text="Yes"
+                         toggleGroup="$professionalGroup"/>
+
+            <RadioButton fx:id="no"
+                         text="No"
+                         toggleGroup="$professionalGroup"/>
+
+        </HBox>
+
+        <Label text="Experience Level:"
+               GridPane.columnIndex="0"
+               GridPane.rowIndex="6"/>
+
+        <TextField fx:id="expLevelField"
+                   promptText="1-5"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="6"/>
+
+    </GridPane>
+
+    <HBox alignment="CENTER" spacing="15">
+
+        <Button text="Update"
+                styleClass="update-button"
+                onAction="#onUpdate"/>
+
+        <Button text="Back"
+                styleClass="back-button"
+                onAction="#onBack"/>
+
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           wrapText="true"/>
+
+</VBox>

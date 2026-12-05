@@ -14,4 +14,5 @@ module com.example.SprotsAcademy {
 
     opens com.example.SprotsAcademy.ui.controller
             to javafx.fxml;
+    opens com.example.SprotsAcademy.ui.util to javafx.fxml;
 }
