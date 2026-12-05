@@ -2,11 +2,14 @@ name: Sports Academy CI/CD
 
 on:
   push:
-    branches: [master]
-    tags: ['v*']
+    branches:
+      - master
+    tags:
+      - 'v*'
 
   pull_request:
-    branches: [master]
+    branches:
+      - master
 
   workflow_dispatch:
 
@@ -14,10 +17,19 @@ permissions:
   contents: read
 
 jobs:
+
+  # ==========================================
+  # Continuous Integration and Packaging
+  # ==========================================
+
   build-and-test:
+
+    name: Build, Test and Package
+
     runs-on: windows-latest
 
     steps:
+
       - name: Checkout source code
         uses: actions/checkout@v4
 
@@ -28,8 +40,9 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build and run tests
-        run: mvn -B clean verify
+      - name: Build, test and package application
+        shell: pwsh
+        run: ./scripts/package-windows.ps1
 
       - name: Upload test reports
         if: always()
@@ -37,51 +50,46 @@ jobs:
         with:
           name: test-reports
           path: target/surefire-reports/
+          if-no-files-found: warn
 
-      - name: Create application runtime
-        run: >
-          mvn -B javafx:jlink
-          -Djavafx.launcher=sports-academy
-          -Djavafx.jlinkImageName=sports-academy
-
-      - name: Package application
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force dist
-
-          Copy-Item target/sports-academy dist/ -Recurse
-
-          New-Item -ItemType Directory -Force dist/sports-academy/data
-
-          Compress-Archive `
-            -Path dist/sports-academy `
-            -DestinationPath sports-academy-windows.zip
-
-      - name: Upload application
+      - name: Upload packaged application
         uses: actions/upload-artifact@v4
         with:
           name: sports-academy-windows
-          path: sports-academy-windows.zip
+          path: dist/sports-academy-windows.zip
+          if-no-files-found: error
+
+  # ==========================================
+  # Continuous Delivery
+  # ==========================================
 
   release:
+
+    name: Publish GitHub Release
+
     needs: build-and-test
+
     if: startsWith(github.ref, 'refs/tags/v')
+
     runs-on: ubuntu-latest
 
     permissions:
       contents: write
 
     steps:
-      - name: Download application
+
+      - name: Download packaged application
         uses: actions/download-artifact@v4
         with:
           name: sports-academy-windows
+          path: release
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            sports-academy-windows.zip \
+            release/sports-academy-windows.zip \
             --repo "$GITHUB_REPOSITORY" \
+            --title "Sports Academy $GITHUB_REF_NAME" \
             --generate-notes

@@ -3,3 +3,11 @@ refactoring_plan.md
 target/
 workspace.xml
 .idea/
+# Generated application distribution
+dist/
+
+# Packaging diagnostic logs
+jlink-error.txt
+
+# Maven build output
+target/
