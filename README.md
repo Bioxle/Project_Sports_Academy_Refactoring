@@ -67,3 +67,9 @@ Create reservations for athletes and training programs, view existing reservatio
 ### Data Storage
 
 Application data is stored in Excel files inside the `data/` directory. Keep this directory alongside the application and back up its contents regularly. If a fresh installation requires initial spreadsheets, use empty templates with the expected headers rather than personal data.
+
+## Authors
+
+- Anass Fertat
+- Adam Chikri
+
