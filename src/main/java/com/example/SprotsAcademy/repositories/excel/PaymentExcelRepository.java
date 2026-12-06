@@ -18,8 +18,7 @@ import java.util.List;
 
 public class PaymentExcelRepository implements PaymentRepository {
 
-    private final Path filePath =
-            Path.of("data", "payments.xlsx");
+    private final Path filePath;
 
     private static final int PAYMENT_ID_COLUMN = 6;
 
@@ -35,6 +34,14 @@ public class PaymentExcelRepository implements PaymentRepository {
             "Enrollment Cost",
             "Enrollment Discount Percentage"
     };
+
+    public PaymentExcelRepository() {
+        this(Path.of("data", "payments.xlsx"));
+    }
+
+    public PaymentExcelRepository(Path filePath) {
+        this.filePath = filePath;
+    }
 
     @Override
     public List<Payment> findAll() {
